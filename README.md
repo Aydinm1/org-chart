@@ -2,6 +2,8 @@
 
 Next.js org directory backed by Airtable.
 
+See the [living editorial design guide](docs/redesign/editorial-directory.md) for the redesign vision, design collaboration principles, visual references, and decision history.
+
 ## Environment Variables
 
 Set these on the server:

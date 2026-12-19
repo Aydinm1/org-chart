@@ -394,3 +394,25 @@ export const fetchRepresentativeChairMemberships = async (groupIds: string[]): P
       .map((membership) => [membership.groupId, membership] as const),
   )
 }
+
+// The public directory index uses only people with assigned directory memberships.
+export const fetchDirectoryIndex = async () => {
+  const [memberships, groups, records] = await Promise.all([
+    fetchMappedMemberships(),
+    fetchMappedGroups(),
+    fetchAirtableRecords<PersonFields>(TABLES.people),
+  ])
+  const groupsById = new Map(groups.map(group => [group.id, group]))
+  const membershipsByPerson = new Map<string, Array<{ group: Group; role: string }>>()
+  for (const membership of memberships) {
+    const group = membership.groupId && groupsById.get(membership.groupId)
+    if (!membership.personId || !membership.displaySectionId || !group) continue
+    const entries = membershipsByPerson.get(membership.personId) ?? []
+    entries.push({ group, role: membership.role })
+    membershipsByPerson.set(membership.personId, entries)
+  }
+  return records.map(mapPerson).filter(person => membershipsByPerson.has(person.id)).map(person => ({
+    person,
+    memberships: membershipsByPerson.get(person.id)!,
+  })).sort((a, b) => a.person.fullName.localeCompare(b.person.fullName))
+}

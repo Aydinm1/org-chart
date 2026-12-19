@@ -18,6 +18,11 @@ next-env.d.ts
 *.local
 .env
 
+# Private presentation assets and locally captured design references
+public/assets/editorial/council-gathering-reference.jpg
+docs/redesign/*.png
+docs/redesign/photo-studies/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

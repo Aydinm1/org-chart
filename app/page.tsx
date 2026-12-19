@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import DirectoryRootStage from '../components/directory/DirectoryRootStage'
 import DirectoryShell from '../components/directory/DirectoryShell'
 import { loadRootNavigation } from '../lib/directory/page-builder'
@@ -12,6 +13,10 @@ export default async function HomePage() {
     rootNavigation = await loadRootNavigation()
   } catch (error) {
     loadError = error instanceof Error ? error.message : loadError
+  }
+
+  if (rootNavigation?.cards.length === 1 && rootNavigation.cards[0].destinationGroupId) {
+    redirect(`/groups/${rootNavigation.cards[0].destinationGroupId}`)
   }
 
   if (rootNavigation) {

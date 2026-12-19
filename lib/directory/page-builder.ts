@@ -208,14 +208,21 @@ export const loadGroupPage = async (groupIdOrName: string): Promise<GroupPageVie
       .map((membership) => createPersonCard(membership, section.label))
       .filter((card): card is DirectoryCardViewModel => Boolean(card))
 
-    const placementCards = (placementsBySectionId.get(section.id) ?? []).map((placement) =>
-      createRepresentativeGroupCard(
+    const placementCards = (await Promise.all((placementsBySectionId.get(section.id) ?? []).map(async (placement) => {
+      if (group.name === 'Midwest Council' && section.label === 'Staff' && placement.childGroup?.name === 'Staff') {
+        const staffMemberships = await fetchMembershipsForGroup(placement.childGroup.id)
+        return staffMemberships
+          .map(membership => createPersonCard(membership, section.label))
+          .filter((card): card is DirectoryCardViewModel => Boolean(card))
+      }
+
+      return [createRepresentativeGroupCard(
         placement,
         section.label,
         placement.childGroupId ? contentfulGroupIds.has(placement.childGroupId) : false,
         placement.childGroupId ? representativeMembershipsByGroupId.get(placement.childGroupId) ?? null : null,
-      ),
-    )
+      )]
+    }))).flat()
 
     sections.push({
       id: section.id,
