@@ -250,3 +250,9 @@ Implementation files include `components/directory/DirectoryPage.tsx`, `Editoria
 - **Opening rhythm:** the user preferred the earlier, more generous pause after the Chicago spread. Restore its lower margin and test an officer-row inset matching the compact closing composition, so the two named contacts feel grouped within the wider photographic page.
 - The user requested returning the officer row to the opening spread's two left-aligned columns.
 - **Approved working checkpoint:** the user is happy with the Council overview. Keep this version as the reference for future chapter designs: Chicago photograph and facing index, full-width officer row aligned with the opening columns, panoramic council gathering reference, three-column Members & Portfolios index, and compact paired closing sections. The group photograph and temporary phone number remain presentation placeholders pending the actual Midwest Council photograph and the Administrative Officer's contact details.
+
+### Group chapters • Contributors
+
+Use the A.7 facing pages layout for groups beneath the Council. One tall photograph sits beside an open two-column roster. Give each person the same name treatment and place contact details directly below. Distinguish specific roles with small green italics. Keep program names visible when repeated roles need context. Preserve child-group links and let long rosters scroll alongside a height-limited photograph.
+
+Economic Planning uses the [Chicago Board of Trade photograph from Choose Chicago](https://www.choosechicago.com/event/chicago-art-deco-madness-walking-tour/2025-07-25/) as a regional economic reference. It does not depict a board event. Other chapters share temporary institutional or community photographs. Confirm rights or substitute approved images before launch. The development-only phone sample on Economic Planning remains 333-333-3333.

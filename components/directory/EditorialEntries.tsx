@@ -11,7 +11,7 @@ export function ContactDetails({ email, phone, placeholderPhone }: { email?: str
 }
 
 export function EditorialEntry({ card, leadership = false, roleHeading = false, placeholderPhone }: { card: DirectoryCardViewModel; leadership?: boolean; roleHeading?: boolean; placeholderPhone?: string }) {
-  const personHref = card.personId ? `/people/${card.personId}` : null
+  const personHref = !roleHeading && card.personId ? `/people/${card.personId}` : null
   const groupHref = card.destinationGroupId ? `/groups/${card.destinationGroupId}` : null
   if (card.type !== 'person') {
     const groupName = card.destinationGroupLabel || card.badge || card.title
